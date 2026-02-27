@@ -1,0 +1,59 @@
+package ZEcommreceAPP;
+
+import java.net.MalformedURLException;
+import java.net.URL;
+import java.time.Duration;
+import java.util.List;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.Test;
+
+import io.appium.java_client.AppiumBy;
+import io.appium.java_client.android.AndroidDriver;
+import io.appium.java_client.android.options.UiAutomator2Options;
+
+public class EcommerceA5 extends AppiumParentMainPage
+{
+	
+	@Test
+	public void FillFrom1() throws InterruptedException
+	{
+
+		 obj1.findElement(By.id("com.androidsample.generalstore:id/nameField")).sendKeys("Rsapce");
+		 obj1.hideKeyboard();   //hide keyboard------ keyboard hide and open
+		 obj1.findElement(By.id("com.androidsample.generalstore:id/radioFemale")).click();
+		 obj1.findElement(By.id("com.androidsample.generalstore:id/spinnerCountry")).click();
+		 //scrolling
+		 obj1.findElement(AppiumBy.androidUIAutomator("new UiScrollable(new UiSelector()).scrollIntoView(text(\"Belgium\"));")); 
+		 obj1.findElement(By.xpath("//android.widget.TextView[@text=\'Belgium']")).click();	
+		 obj1.findElement(By.id("com.androidsample.generalstore:id/btnLetsShop")).click();
+		 
+		 
+		 //multiple product add
+		 obj1.findElements(By.xpath("//android.widget.TextView[@text='ADD TO CART']")).get(0).click();
+		 obj1.findElements(By.xpath("//android.widget.TextView[@text='ADD TO CART']")).get(0).click();
+		 Thread.sleep(3000);
+		 
+		 obj1.findElement(By.id("com.androidsample.generalstore:id/appbar_btn_cart")).click();	
+		 
+		 WebDriverWait ww = new  WebDriverWait(obj1,Duration.ofSeconds(5)); //Solve issue ----using Explicit wait
+		 ww.until(ExpectedConditions.attributeContains(obj1.findElement(By.id("com.androidsample.generalstore:id/toolbar_title")),"text","Cart"));
+		
+		 List<WebElement> Price = obj1.findElements(By.id("com.androidsample.generalstore:id/productPrice")); //total product list
+		 int Pcount = Price.size(); //product list count
+		 
+		 double totalSum = 0;
+		 for(int i=0; i<Pcount; i++)
+		 {
+			 String totalAmount = Price.get(i).getText();
+			// totalAmount.subString(1);
+			 Double perfectPrice = getProductAmount(totalAmount);
+			 totalSum = totalSum + perfectPrice;
+		 }
+		 System.out.println("Toatl Price = " +totalSum);
+	}
+	
+}
